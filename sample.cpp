@@ -10,6 +10,7 @@ extern "C" {
 
     __declspec(dllexport) const char* rag_search(const char* input)
     {
+        dotenv env(".env");
         static std::string resp;
         const char* api_key = std::getenv("GEMINI_API_KEY");
         if(api_key == nullptr){

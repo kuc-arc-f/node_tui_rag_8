@@ -6,6 +6,7 @@ import { render, Box, Text, useInput, useApp, useStdout, useStdin } from "ink";
 import TextInput from "ink-text-input";
 import { jsx, jsxs } from "react/jsx-runtime";
 import koffi from "koffi";
+import 'dotenv/config'
 
 var COLORS = {
   primary: "#7C3AED",
@@ -319,4 +320,25 @@ function App() {
     }
   );
 }
-render(/* @__PURE__ */ jsx(App, {}));
+const OPENROUTER_API_KEY=process.env.OPENROUTER_API_KEY;
+const MODEL_NAME = process.env.OPENROUTER_MODEL;
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const main = async function(){
+  console.log("main-start");
+  if(!OPENROUTER_API_KEY){
+    console.log("OPENROUTER_API_KEY is not set.");
+    return;
+  }
+  if(!MODEL_NAME){
+    console.log("OPENROUTER_MODEL is not set.");
+    return;
+  }
+  if(!GEMINI_API_KEY){
+    console.log("GEMINI_API_KEY is not set.");
+    return;
+  }
+
+  render(/* @__PURE__ */ jsx(App, {}));
+
+}
+main();

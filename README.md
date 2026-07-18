@@ -21,10 +21,6 @@ node.js C++ Windows , OpenRouter TUI RAG Qdrant
 * nmake
 * windows
 
-***
-### vector data add
-
-https://github.com/kuc-arc-f/cpp_12ex/tree/main/rag_13qd
 
 ***
 ## Image
@@ -48,28 +44,57 @@ vcpkg install nlohmann-json:x64-windows
 vcpkg install curl:x64-windows
 vcpkg install cpr:x64-windows
 ```
+
 ***
-## env value
+* .env
 
 ```
-SET  GEMINI_API_KEY=your-key
-
-SET OPENROUTER_API_KEY=your-key
-SET OPENROUTER_MODEL=openai/gpt-oss-20b:free
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=deepseek/deepseek-v4-flash
+GEMINI_API_KEY=
 ```
 
 ***
 * C++ build
+* DLL
 ```
 nmake all
 ```
+* main.exe
 
+```
+clang++ -std=c++17 -I./include -I/prog/vcpkg/installed/x64-windows/include ^
+ -L/prog/vcpkg/installed/x64-windows/lib -llibcurl -lcpr ^
+ -o main.exe main.cpp
+
+```
+* OR
+```
+.\build.bat
+```
+
+***
+* vector data add
+* init: db-add
+```
+.\main.exe init
+```
+
+* embed
+```
+.\main.exe embed
+```
 ***
 * node start
 ```
 npm i
 npm run start
 ```
+
+***
+* related-app
+
+https://github.com/kuc-arc-f/cpp_12ex/tree/main/rag_13qd
 
 ***
 ### blog
