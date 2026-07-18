@@ -1,6 +1,6 @@
 ﻿# node_tui_rag_8
 
- Version: 0.9.4
+ Version: 0.9.2
 
  Author  :
 
